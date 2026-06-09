@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="BelarusChronicles.Views.TestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель -->
+        <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+            <StackPanel>
+                <TextBlock x:Name="EraTitle" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                <TextBlock x:Name="QuestionProgress" FontSize="14" Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Вопрос:" FontWeight="Bold" FontSize="14" Foreground="#7F8C8D"/>
+                <Border Background="#F8F9FA" Padding="15" CornerRadius="8" Margin="0,5,0,20">
+                    <TextBlock x:Name="QuestionText" FontSize="16" TextWrapping="Wrap"/>
+                </Border>
+
+                <TextBlock Text="Варианты ответов:" FontWeight="Bold" FontSize="14" Foreground="#7F8C8D"/>
+                <StackPanel x:Name="OptionsPanel" Margin="0,10,0,20"/>
+
+                <Button x:Name="NextButton" Content="СЛЕДУЮЩИЙ ВОПРОС →" Click="NextButton_Click"
+                        Height="45" Margin="0,15" Background="#2980B9" Foreground="White" FontSize="14" 
+                        FontWeight="Bold" Cursor="Hand" IsEnabled="False"/>
+
+                <Border Background="#FFF3E0" Padding="12" CornerRadius="8" Margin="0,10">
+                    <TextBlock x:Name="FeedbackText" TextWrapping="Wrap" FontSize="13"/>
+                </Border>
+
+                <TextBlock FontSize="16" FontWeight="Bold" TextAlignment="Center" Margin="0,10">
+                    <Run Text="📊 Счёт: "/><Run x:Name="ScoreValue"/><Run Text=" / "/><Run x:Name="TotalQuestions"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- Правая панель -->
+        <Border Grid.Column="1" Background="#FDF5E6" CornerRadius="10" Padding="15">
+            <StackPanel>
+                <TextBlock Text="🔍 АНАЛИЗ ОШИБОК" FontSize="16" FontWeight="Bold" Foreground="#C0392B" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                <TextBlock x:Name="MistakesCount" FontSize="13" FontWeight="Bold" Foreground="#E74C3C" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <ScrollViewer Height="400">
+                    <StackPanel x:Name="MistakesPanel"/>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
